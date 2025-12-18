@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Security Verification</h2>
+    <button onclick="startCamera()">Enable Camera</button>
+    
+    <!-- Hidden instructions that appear only if access is denied -->
+    <div id="instructions" style="display:none; margin-top:20px; padding:15px; border:2px solid red; background:#fff0f0;">
+        <h3 style="color:red;">Action Required: Camera Blocked</h3>
+        <p>To continue, you must manually unblock the camera in your browser:</p>
+        <ol>
+            <li>Look at the **Address Bar** at the top of your browser.</li>
+            <li>Click the **Lock icon** (or the settings/tune icon) next to the URL.</li>
+            <li>Find **Camera** and switch the toggle to **Allow**.</li>
+            <li>**Refresh** this page to apply the changes.</li>
+        </ol>
+    </div>
+
+    <script src="unpkg.com"></script>
+<h2>Phone Streamer</h2>
+<input type="text" id="laptop-id" placeholder="Paste Laptop ID here">
+<button onclick="connect()">Connect & Stream</button>
+
+<script>
+    const peer = new Peer();
+    async function connect() {
+        const id = document.getElementById('laptop-id').value;
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            peer.call(id, stream); // Send video to the laptop ID
+            alert("Streaming to laptop!");
+        } catch (err) {
+            alert("Error: Make sure you are using HTTPS!");
+        }
+    }
+    
+</script>
+
+</body>
+</html>
